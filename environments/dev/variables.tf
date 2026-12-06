@@ -407,6 +407,12 @@ variable "embedwriter_deployed" {
   default     = true
 }
 
+variable "embedwriter_batching_window_seconds" {
+  description = "writer SQS 트리거 모으기 창. 2 → 0(서버 저장소 W0 12-06): 창 2초에서는 임베더가 끝난 뒤 마지막 결과가 DB 에 들어가기까지 2.2 ~ 14.4초 걸렸고(6회차), 0초에서 0.0 · 0.1초(2회차) — 업로드 끝 → 폴더 0:58 · 1:05 → 0:51 · 0:49(임베더 묶음 25). writer 호출은 6 ~ 7배지만 실행 시간 합(약 110초) · DB 연결 · RDS CPU 는 거의 같다(동시 2 상한 그대로)"
+  type        = number
+  default     = 0
+}
+
 variable "app_instance_type" {
   description = "ASG 앱 서버 크기 — 서버 저장소 #313 기준안 E 는 micro 였으나 메모리 관문(H5)에서 막혀 small(10-16: 유휴 GC 멈춤 최대 19.3초 · ALB 이탈로 ASG 교체)"
   type        = string

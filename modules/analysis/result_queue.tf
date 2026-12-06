@@ -211,14 +211,15 @@ resource "aws_lambda_function" "embedwriter" {
   }
 }
 
-# 메시지를 최대 10개까지, 2초까지 모아 한 번에 넘긴다. 실패한 메시지만 다시(ReportBatchItemFailures) — 한 장이 묶음 전체를 막지 않게.
+# 메시지를 최대 10개까지, 모으기 창(var.embedwriter_batching_window_seconds)만큼 모아 한 번에 넘긴다.
+# 실패한 메시지만 다시(ReportBatchItemFailures) — 한 장이 묶음 전체를 막지 않게.
 resource "aws_lambda_event_source_mapping" "embedwriter" {
   count = local.embedwriter_on ? 1 : 0
 
   event_source_arn                   = aws_sqs_queue.result[0].arn
   function_name                      = aws_lambda_function.embedwriter[0].arn
   batch_size                         = 10
-  maximum_batching_window_in_seconds = 2
+  maximum_batching_window_in_seconds = var.embedwriter_batching_window_seconds
   function_response_types            = ["ReportBatchItemFailures"]
 
   scaling_config {
