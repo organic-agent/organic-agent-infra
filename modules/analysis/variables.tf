@@ -301,6 +301,12 @@ variable "embedwriter_max_concurrency" {
   default     = 2
 }
 
+variable "embedwriter_batching_window_seconds" {
+  description = "writer SQS 트리거가 메시지를 모으는 시간(초, 0 ~ 300). 0 이면 메시지가 오는 대로 부른다. 창을 켜 두면 메시지가 드문 끝부분에서 Lambda 가 창보다 길게(최대 20초) 붙잡을 수 있다(AWS 문서)"
+  type        = number
+  default     = 2
+}
+
 variable "embedder_admin_reserved_concurrency" {
   description = "관리자 사진 교체 함수(embedder-admin) 동시 실행 상한. 백오피스에서 가끔 쓰는 경로라 작게 둔다"
   type        = number

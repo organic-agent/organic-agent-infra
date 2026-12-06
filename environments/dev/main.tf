@@ -294,6 +294,9 @@ module "analysis" {
   # 임베더 결과 큐(wes #286 (m)) — 1단계(큐·DLQ·ECR·embedder-admin) 뒤 writer 이미지를 밀고 2단계(writer·트리거·임베더 전환)를 켠다.
   embed_result_queue_enabled = var.embed_result_queue_enabled
   embedwriter_deployed       = var.embedwriter_deployed
+
+  # writer 트리거 모으기 창 — dev 0초(W0 12-06). 운영은 모듈 기본 2초 그대로(따로 결정).
+  embedwriter_batching_window_seconds = var.embedwriter_batching_window_seconds
 }
 
 # wes GpuController가 워커를 찾는 태그. 앱 기본값(application-variable.yml)은 운영 태그 wes-score-gpu라, 덮지 않으면 dev 앱
