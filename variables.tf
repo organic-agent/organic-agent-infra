@@ -409,9 +409,9 @@ variable "score_reserved_concurrent_executions" {
 }
 
 variable "categorize_memory_mb" {
-  description = "categorize Lambda 메모리. torch 없이 거리행렬(7,000장에 ~200MB)만 들어 2–3GB면 넉넉하다."
+  description = "categorize Lambda 메모리(= CPU). 메모리 자체는 거리행렬(7,000장에 ~200MB)이라 3GB 로도 남지만, Lambda 는 메모리에 비례해 CPU 를 준다(1,769MB = vCPU 1개). AI 큰 호출 전 준비(미리보기 받기 + 타일 동시 4)는 CPU 가 정해 3,008 → 6,144MB 에서 3.4–4.2 → 2.5–2.8초(dev 7,189장 갤러리 5개 × 2회, 같은 코드). 갤러리당 비용 약 +$0.001."
   type        = number
-  default     = 3008
+  default     = 6144
 }
 
 variable "categorize_reserved_concurrent_executions" {

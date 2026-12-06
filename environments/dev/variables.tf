@@ -191,7 +191,7 @@ variable "score_reserved_concurrent_executions" {
 variable "categorize_memory_mb" {
   description = "categorize Lambda 메모리 — 운영과 같은 값"
   type        = number
-  default     = 3008
+  default     = 6144
 }
 
 variable "categorize_reserved_concurrent_executions" {
