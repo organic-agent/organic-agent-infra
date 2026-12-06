@@ -159,9 +159,9 @@ variable "score_reserved_concurrent_executions" {
 }
 
 variable "categorize_memory_mb" {
-  description = "categorize Lambda 메모리. torch 없이 벡터·거리행렬(7,000장에 ~200MB)만 들어 2–3GB면 넉넉하다."
+  description = "categorize Lambda 메모리(= CPU). 메모리는 벡터·거리행렬(7,000장에 ~200MB)이면 되지만 CPU 가 메모리에 비례해 6,144MB(vCPU 약 3.5개)로 둔다 — 루트 변수 설명 참고."
   type        = number
-  default     = 3008
+  default     = 6144
 
   validation {
     condition     = var.categorize_memory_mb >= 1024 && var.categorize_memory_mb <= 10240
